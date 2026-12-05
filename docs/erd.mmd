@@ -1,0 +1,207 @@
+erDiagram
+    vaitro {
+        BIGINT mavaitro PK
+        VARCHAR tenvaitro UK
+        TEXT mota
+    }
+
+    nguoidung {
+        BIGINT manguoidung PK
+        VARCHAR hovaten
+        VARCHAR email UK
+        VARCHAR matkhau
+        VARCHAR sodienthoai
+        BIGINT mavaitro FK
+        VARCHAR trangthai
+        TIMESTAMP ngaytao
+        TIMESTAMP ngaycapnhat
+    }
+
+    hosoungvien {
+        BIGINT manguoidung PK, FK
+        VARCHAR chucdanhmongmuon
+        INTEGER sonamkinhnghiem
+        BIGINT mucluongmongmuon
+        VARCHAR trangthaitimviec
+        TEXT gioithieubanthan
+        TIMESTAMP ngaycapnhat
+    }
+
+    maxacthucmatkhau {
+        BIGINT mamaxacthuc PK
+        BIGINT manguoidung FK
+        VARCHAR maxacthuc
+        TIMESTAMP thoigianhethan
+        BOOLEAN dasudung
+        INTEGER solannhapsai
+        TIMESTAMP ngaytao
+    }
+
+    congty {
+        BIGINT macongty PK
+        BIGINT manguoidung FK
+        VARCHAR tencongty
+        VARCHAR masothue
+        VARCHAR quymo
+        VARCHAR diachi
+        VARCHAR thanhpho
+        VARCHAR trangweb
+        VARCHAR logo
+        TEXT gioithieu
+        VARCHAR trangthai
+        TIMESTAMP ngaytao
+        TIMESTAMP ngaycapnhat
+    }
+
+    danhmucnganh {
+        BIGINT madanhmuc PK
+        VARCHAR tendanhmuc UK
+        BIGINT madanhmuccha FK
+        TEXT mota
+        TIMESTAMP ngaytao
+    }
+
+    vieclam {
+        BIGINT mavieclam PK
+        BIGINT macongty FK
+        BIGINT manguoidang FK
+        BIGINT madanhmuc FK
+        VARCHAR tieude
+        TEXT mota
+        TEXT yeucau
+        TEXT quyenloi
+        BIGINT luongtoithieu
+        BIGINT luongtoida
+        VARCHAR diadiem
+        VARCHAR capbac
+        VARCHAR hinhthuclamviec
+        INTEGER soluongtuyen
+        DATE hannop
+        VARCHAR trangthai
+        TIMESTAMP ngaytao
+        TIMESTAMP ngaycapnhat
+    }
+
+    kynang {
+        BIGINT makynang PK
+        VARCHAR tenkynang UK
+        VARCHAR nhomkynang
+        TIMESTAMP ngaytao
+    }
+
+    vieclamkynang {
+        BIGINT mavieclam PK, FK
+        BIGINT makynang PK, FK
+    }
+
+    hosocv {
+        BIGINT mahosocv PK
+        BIGINT manguoidung FK
+        VARCHAR tieudecv
+        VARCHAR duongdancv
+        TEXT tomtat
+        TEXT kynangcanhan
+        TEXT kinhnghiem
+        BOOLEAN macdinh
+        TIMESTAMP ngaytao
+    }
+
+    donungtuyen {
+        BIGINT madonungtuyen PK
+        BIGINT mavieclam FK
+        BIGINT manguoidung FK
+        BIGINT mahosocv FK
+        VARCHAR tieudecv
+        VARCHAR duongdancv
+        TEXT thugioithieu
+        VARCHAR trangthai
+        TEXT ghichunhatuyendung
+        TIMESTAMP ngaytao
+        TIMESTAMP ngaycapnhat
+    }
+
+    lichsutrangthai {
+        BIGINT malichsu PK
+        BIGINT madonungtuyen FK
+        VARCHAR trangthaicu
+        VARCHAR trangthaimoi
+        TEXT ghichu
+        BIGINT nguoicapnhat FK
+        TIMESTAMP ngaytao
+    }
+
+    lichphongvan {
+        BIGINT malichphongvan PK
+        BIGINT madonungtuyen FK
+        TIMESTAMP thoigian
+        VARCHAR diadiem
+        VARCHAR hinhthuc
+        VARCHAR duongdanphonghop
+        TEXT ghichu
+        VARCHAR trangthai
+        TIMESTAMP ngaytao
+    }
+
+    viecdaluu {
+        BIGINT manguoidung PK, FK
+        BIGINT mavieclam PK, FK
+        TIMESTAMP ngaytao
+    }
+
+    thongbao {
+        BIGINT mathongbao PK
+        BIGINT manguoidung FK
+        VARCHAR tieude
+        TEXT noidung
+        VARCHAR loai
+        BOOLEAN dadoc
+        TIMESTAMP ngaytao
+    }
+
+    sukienoutbox {
+        BIGINT masukien PK
+        VARCHAR loaidoituong
+        BIGINT madoituong
+        VARCHAR loaisukien
+        TEXT dulieu
+        VARCHAR trangthai
+        INTEGER solanthulai
+        TEXT thongbaoloi
+        TIMESTAMP ngaytao
+        TIMESTAMP ngayxuly
+    }
+
+    nhatkykiemtoan {
+        BIGINT manhatky PK
+        VARCHAR tenbang
+        BIGINT mabanghi
+        VARCHAR hanhdong
+        JSONB dulieucu
+        JSONB dulieumoi
+        VARCHAR nguoithuchien
+        TIMESTAMP thoigian
+    }
+
+    vaitro ||--o{ nguoidung : "phan_quyen (1-n)"
+    nguoidung ||--o| hosoungvien : "mo_rong_ho_so (1-1)"
+    nguoidung ||--o{ maxacthucmatkhau : "ma_otp (1-n thuc_the_yeu)"
+    nguoidung ||--o{ congty : "so_huu (1-n)"
+    nguoidung ||--o{ vieclam : "dang_tin (1-n)"
+    nguoidung ||--o{ hosocv : "tao_cv (1-n)"
+    nguoidung ||--o{ donungtuyen : "ung_tuyen (1-n)"
+    nguoidung ||--o{ viecdaluu : "luu_tin (n-n)"
+    nguoidung ||--o{ thongbao : "nhan_thong_bao (1-n)"
+    nguoidung ||--o{ lichsutrangthai : "cap_nhat (1-n)"
+
+    congty ||--o{ vieclam : "tuyen_dung (1-n)"
+    danhmucnganh ||--o{ danhmucnganh : "phan_cap_cha_con (de_quy)"
+    danhmucnganh ||--o{ vieclam : "phan_loai (1-n)"
+
+    vieclam ||--o{ vieclamkynang : "yeu_cau (n-n)"
+    kynang ||--o{ vieclamkynang : "gan_cho (n-n)"
+    vieclam ||--o{ donungtuyen : "tiep_nhan (1-n)"
+    vieclam ||--o{ viecdaluu : "duoc_luu (n-n)"
+
+    hosocv ||--o{ donungtuyen : "tham_chieu_goc (1-n)"
+    donungtuyen ||--o{ lichsutrangthai : "lich_su (1-n thuc_the_yeu)"
+    donungtuyen ||--o{ lichphongvan : "phong_van (1-n thuc_the_yeu)"
