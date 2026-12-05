@@ -1,0 +1,191 @@
+Project "DT11Jobs - He thong Tuyen dung va Tim viec" {
+  database_type: "PostgreSQL"
+  Note: "Mo hinh ERD 17 thuc the chuan >= 3NF cho de tai DT11"
+}
+
+Table vaitro {
+  mavaitro bigint [pk, increment]
+  tenvaitro varchar(50) [not null, unique]
+  mota text
+}
+
+Table nguoidung {
+  manguoidung bigint [pk, increment]
+  hovaten varchar(150) [not null]
+  email varchar(150) [not null, unique]
+  matkhau varchar(255) [not null]
+  sodienthoai varchar(20)
+  mavaitro bigint [not null, ref: > vaitro.mavaitro]
+  trangthai varchar(30) [not null, default: 'hoatdong']
+  ngaytao timestamp [not null]
+  ngaycapnhat timestamp [not null]
+}
+
+Table hosoungvien {
+  manguoidung bigint [pk, ref: - nguoidung.manguoidung, note: 'Quan he 1-1 voi nguoidung']
+  chucdanhmongmuon varchar(150)
+  sonamkinhnghiem integer [not null, default: 0]
+  mucluongmongmuon bigint [not null, default: 0]
+  trangthaitimviec varchar(30) [not null, default: 'sansang']
+  gioithieubanthan text
+  ngaycapnhat timestamp [not null]
+}
+
+Table maxacthucmatkhau {
+  mamaxacthuc bigint [pk, increment, note: 'Thuc the yeu gan voi nguoidung']
+  manguoidung bigint [not null, ref: > nguoidung.manguoidung]
+  maxacthuc varchar(255) [not null]
+  thoigianhethan timestamp [not null]
+  dasudung boolean [not null, default: false]
+  solannhapsai integer [not null, default: 0]
+  ngaytao timestamp [not null]
+}
+
+Table congty {
+  macongty bigint [pk, increment]
+  manguoidung bigint [not null, ref: > nguoidung.manguoidung]
+  tencongty varchar(200) [not null]
+  masothue varchar(50)
+  quymo varchar(100)
+  diachi varchar(255)
+  thanhpho varchar(100)
+  trangweb varchar(255)
+  logo varchar(500)
+  gioithieu text
+  trangthai varchar(30) [not null, default: 'choduyet']
+  ngaytao timestamp [not null]
+  ngaycapnhat timestamp [not null]
+}
+
+Table danhmucnganh {
+  madanhmuc bigint [pk, increment, note: 'Thuc the phan cap tu tham chieu cho CTE de quy']
+  tendanhmuc varchar(150) [not null, unique]
+  madanhmuccha bigint [ref: > danhmucnganh.madanhmuc]
+  mota text
+  ngaytao timestamp [not null]
+}
+
+Table vieclam {
+  mavieclam bigint [pk, increment]
+  macongty bigint [not null, ref: > congty.macongty]
+  manguoidang bigint [not null, ref: > nguoidung.manguoidung]
+  madanhmuc bigint [ref: > danhmucnganh.madanhmuc]
+  tieude varchar(255) [not null]
+  mota text [not null]
+  yeucau text
+  quyenloi text
+  luongtoithieu bigint [not null, default: 0]
+  luongtoida bigint [not null, default: 0]
+  diadiem varchar(100) [not null]
+  capbac varchar(50) [not null]
+  hinhthuclamviec varchar(50) [not null]
+  soluongtuyen integer [not null, default: 1]
+  hannop date
+  trangthai varchar(30) [not null, default: 'choduyet']
+  ngaytao timestamp [not null]
+  ngaycapnhat timestamp [not null]
+}
+
+Table kynang {
+  makynang bigint [pk, increment]
+  tenkynang varchar(100) [not null, unique]
+  nhomkynang varchar(100)
+  ngaytao timestamp [not null]
+}
+
+Table vieclamkynang {
+  mavieclam bigint [pk, ref: > vieclam.mavieclam]
+  makynang bigint [pk, ref: > kynang.makynang]
+}
+
+Table hosocv {
+  mahosocv bigint [pk, increment]
+  manguoidung bigint [not null, ref: > nguoidung.manguoidung]
+  tieudecv varchar(200) [not null]
+  duongdancv varchar(500) [not null]
+  tomtat text
+  kynangcanhan text
+  kinhnghiem text
+  macdinh boolean [not null, default: false]
+  ngaytao timestamp [not null]
+}
+
+Table donungtuyen {
+  madonungtuyen bigint [pk, increment]
+  mavieclam bigint [not null, ref: > vieclam.mavieclam]
+  manguoidung bigint [not null, ref: > nguoidung.manguoidung]
+  mahosocv bigint [ref: > hosocv.mahosocv]
+  tieudecv varchar(200) [not null, note: 'Snapshot tieu de CV luc nop']
+  duongdancv varchar(500) [not null, note: 'Snapshot duong dan CV luc nop']
+  thugioithieu text
+  trangthai varchar(40) [not null, default: 'danop']
+  ghichunhatuyendung text
+  ngaytao timestamp [not null]
+  ngaycapnhat timestamp [not null]
+
+  Indexes {
+    (mavieclam, manguoidung) [unique, name: 'rbduynhatdonungtuyen']
+  }
+}
+
+Table lichsutrangthai {
+  malichsu bigint [pk, increment, note: 'Thuc the yeu phu thuoc donungtuyen']
+  madonungtuyen bigint [not null, ref: > donungtuyen.madonungtuyen]
+  trangthaicu varchar(40)
+  trangthaimoi varchar(40) [not null]
+  ghichu text
+  nguoicapnhat bigint [ref: > nguoidung.manguoidung]
+  ngaytao timestamp [not null]
+}
+
+Table lichphongvan {
+  malichphongvan bigint [pk, increment, note: 'Thuc the yeu phu thuoc donungtuyen']
+  madonungtuyen bigint [not null, ref: > donungtuyen.madonungtuyen]
+  thoigian timestamp [not null]
+  diadiem varchar(255)
+  hinhthuc varchar(50) [not null, default: 'tructuyen']
+  duongdanphonghop varchar(500)
+  ghichu text
+  trangthai varchar(30) [not null, default: 'dalenlich']
+  ngaytao timestamp [not null]
+}
+
+Table viecdaluu {
+  manguoidung bigint [pk, ref: > nguoidung.manguoidung]
+  mavieclam bigint [pk, ref: > vieclam.mavieclam]
+  ngaytao timestamp [not null]
+}
+
+Table thongbao {
+  mathongbao bigint [pk, increment]
+  manguoidung bigint [not null, ref: > nguoidung.manguoidung]
+  tieude varchar(200) [not null]
+  noidung text [not null]
+  loai varchar(50) [not null, default: 'hethong']
+  dadoc boolean [not null, default: false]
+  ngaytao timestamp [not null]
+}
+
+Table sukienoutbox {
+  masukien bigint [pk, increment, note: 'Bang Transactional Outbox dong bo Elasticsearch']
+  loaidoituong varchar(50) [not null, default: 'vieclam']
+  madoituong bigint [not null]
+  loaisukien varchar(50) [not null]
+  dulieu text
+  trangthai varchar(30) [not null, default: 'choxuly']
+  solanthulai integer [not null, default: 0]
+  thongbaoloi text
+  ngaytao timestamp [not null]
+  ngayxuly timestamp
+}
+
+Table nhatkykiemtoan {
+  manhatky bigint [pk, increment]
+  tenbang varchar(64) [not null]
+  mabanghi bigint [not null]
+  hanhdong varchar(20) [not null]
+  dulieucu jsonb
+  dulieumoi jsonb
+  nguoithuchien varchar(100) [not null]
+  thoigian timestamp [not null]
+}
