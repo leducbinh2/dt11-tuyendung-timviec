@@ -1,0 +1,27 @@
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+!.env.example
+
+# Thư mục build & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Sao lưu CSDL cục bộ
+*.dump
+*.sql.gz
+*.bak
+
+# IDE & Hệ điều hành
+.agents/
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.log
