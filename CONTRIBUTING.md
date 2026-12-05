@@ -17,8 +17,6 @@
 | 4 | Đoàn Nguyệt Minh | Thành viên | Phát triển Frontend SPA (React/TypeScript), Tài liệu API OpenAPI/Swagger, Truy vấn thống kê giao diện & Biên tập Báo cáo/Slide/Video | ~17% | 0,95 – 1,00 |
 | 5 | Lê Việt Anh | Thành viên | Hạ tầng Docker Compose/Nginx/`.env`, Kiểm thử tự động tầng dữ liệu (≥ 15 ca Testcontainers) & Sao lưu – Phục hồi (`pg_dump`/`pg_restore`) | ~17% | 0,95 – 1,00 |
 
-> **Ghi chú phân bổ điểm:** Nhóm trưởng **Lê Đức Bình** trực tiếp đảm nhận toàn bộ các phần việc có độ phức tạp kỹ thuật cao nhất và chiếm trọng số điểm lớn nhất trong thang đánh giá (Thiết kế CSDL lõi & chuẩn hóa 3NF, Trọng tâm riêng DT11, Giao dịch/Đồng thời, Điều phối GitHub Projects & review hợp nhất mã nguồn). Đồng thời, **mọi thành viên đều phải trực tiếp viết mã SQL và hiểu toàn bộ lược đồ** để phục vụ vấn đáp cá nhân.
-
 ---
 
 ## 2. Bảng phân công công việc chi tiết theo vai trò, tệp phụ trách & trọng số điểm
