@@ -4,7 +4,7 @@
 
 ## 1. Thành viên nhóm (5 thành viên)
 
-Xem bảng phân công chi tiết, trọng số công việc và quy trình Git/PR tại [CONTRIBUTING.md](./CONTRIBUTING.md).
+Xem bảng phân công chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 | STT | Họ và tên | Vai trò |
 | :-: | :--- | :--- |
