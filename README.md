@@ -2,7 +2,7 @@
 
 > Đồ án môn **Cơ sở dữ liệu** — Bộ môn Hệ thống thông tin (HTTT), Khoa Công nghệ thông tin (CNTT), Trường Đại học Công nghệ Giao thông vận tải (UTT).
 
-## 1. Thành viên nhóm (5 thành viên)
+## 1. Thành viên nhóm (6 thành viên)
 
 Xem bảng phân công chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -13,6 +13,7 @@ Xem bảng phân công chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md).
 | 3 | Vũ Khánh Vy | Phân tích nghiệp vụ (UC/BR), Từ điển dữ liệu, Script Seed ≥ 100.000 dòng & ≥ 20 Truy vấn SQL |
 | 4 | Đoàn Nguyệt Minh | Phát triển Frontend SPA, Tài liệu OpenAPI/Swagger, Truy vấn thống kê & Báo cáo/Slide/Video |
 | 5 | Lê Việt Anh | Hạ tầng Docker/Nginx/`.env`, Kiểm thử tầng dữ liệu (Testcontainers) & Sao lưu – Phục hồi |
+| 6 | Hoàng Hữu Minh | Truy vấn SQL kiểm tra chất lượng/toàn vẹn dữ liệu (`H01`–`H08`) & Smoke-test API OpenAPI |
 
 ---
 
@@ -75,7 +76,7 @@ docker compose up -d --build
 
 ### Đã hoàn thành ở Mốc M1 — Khởi động & Đặc tả (Tuần 1–2)
 - [README.md](./README.md) — Tổng quan đề tài `DT11*`, công nghệ LTS, hướng dẫn chạy và nguồn tham khảo.
-- [CONTRIBUTING.md](./CONTRIBUTING.md) — Phân công 5 thành viên, ma trận review chéo Pull Request và quy định học thuật.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Thông tin đề tài và bảng phân công chi tiết 6 thành viên.
 - [.gitignore](./.gitignore) & [.env.example](./.env.example) — Cấu hình biến môi trường sạch bí mật.
 - [docs/dacta_yeucau.md](./docs/dacta_yeucau.md) — Đặc tả yêu cầu nghiệp vụ (4 tác nhân, 20 Use Case, 15 quy tắc `BR01–BR15`).
 
