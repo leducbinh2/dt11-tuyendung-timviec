@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dt11postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tuyendungdt11}
+      POSTGRES_USER: ${POSTGRES_USER:?Vui long khai bao POSTGRES_USER trong tep .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Vui long khai bao POSTGRES_PASSWORD trong tep .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dulieupostgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    container_name: dt11elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=${ES_JAVA_OPTS:--Xms512m -Xmx512m}
+    ports:
+      - "${ELASTICSEARCH_PORT:-9200}:9200"
+    volumes:
+      - dulieuelasticsearch:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dt11backend
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://postgres:5432/tuyendungdt11}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?Vui long khai bao SPRING_DATASOURCE_USERNAME trong tep .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?Vui long khai bao SPRING_DATASOURCE_PASSWORD trong tep .env}
+      DUONGDANELASTICSEARCH: ${DUONGDANELASTICSEARCH:-http://elasticsearch:9200}
+      KHOABIMATJWT: ${KHOABIMATJWT:?Vui long khai bao KHOABIMATJWT trong tep .env}
+      JWT_THOIHAN: ${JWT_THOIHAN:-86400000}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: dt11frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+volumes:
+  dulieupostgres:
+  dulieuelasticsearch:
